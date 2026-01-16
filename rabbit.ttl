@@ -1,0 +1,48 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix f: <http://example.org/fable/> .
+
+### 클래스 정의 (Classes)
+f:Character a rdfs:Class ;
+    rdfs:label "등장인물" .
+
+f:Fable a rdfs:Class ;
+    rdfs:label "우화" .
+
+### 개체 인스턴스 (Instances)
+f:Aesop_Fable_001 a f:Fable ;
+    schema:name "토끼와 거북이" ;
+    schema:author "이솝" ;
+    f:hasMoral "천천히 꾸준히 노력하는 것이 중요하다" .
+
+# 토끼 객체
+f:Hare a f:Character ;
+    schema:name "토끼" ;
+    f:hasTrait "빠름" ;
+    f:hasFlaw "자만심" ;
+    f:competedIn f:TheRace .
+
+# 거북이 객체
+f:Tortoise a f:Character ;
+    schema:name "거북이" ;
+    f:hasTrait "느림" ;
+    f:hasVirtue "성실함" ;
+    f:competedIn f:TheRace .
+
+### 관계 정의 (The Race Event)
+f:TheRace a schema:Event ;
+    schema:name "숲속의 달리기 경주" ;
+    f:participant f:Hare ;
+    f:participant f:Tortoise ;
+    f:winner f:Tortoise ;
+    f:loser f:Hare ;
+    schema:description "토끼가 중간에 잠을 자는 동안 거북이가 결승선에 먼저 도착함" .
+
+### 속성 정보 (Properties)
+f:hasMoral rdfs:domain f:Fable ;
+    rdfs:range xsd:string .
+
+f:winner rdfs:domain schema:Event ;
+    rdfs:range f:Character .

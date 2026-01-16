@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미니쌤의 디지털 도서관</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <!-- Vis.js for Graph -->
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <ion-icon name="library-outline"></ion-icon>
+                <span>Digital Library</span>
+            </div>
+            <div class="header-status">
+                <span id="doc-count">로딩중...</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="intro">
+                <h1 style="margin-bottom: 0.5rem;">지식으로 보는 '토끼와 거북이'</h1>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">이야기의 구조와 인물 관계를 한눈에 파악해보세요.</p>
+            </div>
+
+            <!-- Hero Graph Section -->
+            <div class="hero-graph-wrapper">
+                <div id="hero-network"></div>
+                <div class="graph-overlay-hint">
+                    <p>💡 <strong>Tip:</strong> 동그라미를 당겨보거나 챗봇에게 질문해보세요!</p>
+                </div>
+            </div>
+
+            <h3
+                style="margin-top: 3rem; margin-bottom: 1.5rem; border-left: 4px solid var(--primary-color); padding-left: 1rem;">
+                전체 문서 목록</h3>
+            <div id="library-grid" class="library-grid">
+                <!-- Content will be injected by JS -->
+                <div class="loading">문서를 불러오는 중입니다...</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Document Details -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <button id="close-modal" class="close-btn"><ion-icon name="close-outline"></ion-icon></button>
+            <div class="modal-header">
+                <div class="modal-subtitle" id="modal-author"></div>
+                <h2 class="modal-title" id="modal-title"></h2>
+                <span class="tag" id="modal-type"></span>
+            </div>
+            <div class="modal-body">
+                <h4>줄거리 / 내용</h4>
+                <p id="modal-desc"></p>
+
+                <h4>주요 특징 / 교훈</h4>
+                <p id="modal-moral" style="font-style: italic; color: #e94560;"></p>
+
+                <div id="char-section" style="display: none;">
+                    <h4>등장인물</h4>
+                    <div id="modal-chars" class="character-list"></div>
+                </div>
+
+                <div class="file-info">
+                    <strong>파일명:</strong> <span id="modal-filename"></span><br>
+                    <strong>경로:</strong> <span id="modal-path"></span>
+                </div>
+
+                <!-- Knowledge Graph Section (Modal) -->
+                <!-- We can keep this or hide it since it's on main page now. Let's keep it as detailed view if needed, or remove to avoid ID conflicts. 
+                     Since ID must be unique, I'll rename the modal one or just remove it if redundant. 
+                     The user asked to show it on main screen. I'll remove it from modal to avoid confusion/ID conflicts with 'mynetwork' if I reused IDs, 
+                     but I used 'hero-network' for main. I'll keep modal graph but rename ID if I want both. 
+                     For simplicity, I will remove the graph from modal to focus on main page graph. -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget">
+        <button id="chat-toggle" class="chat-toggle-btn">
+            <ion-icon name="chatbubbles-outline"></ion-icon>
+            <span class="notification-badge">!</span>
+        </button>
+
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <ion-icon name="happy-outline"></ion-icon>
+                    <span>미니쌤 봇</span>
+                </div>
+                <button id="chat-close" class="chat-header-btn"><ion-icon name="close-outline"></ion-icon></button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot">
+                    <div class="message-content">안녕! 나는 이솝우화 척척박사야. 🐢🐰<br>그래프를 보고 궁금한 게 있으면 물어봐!</div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="궁금한 내용을 입력해봐..." autocomplete="off">
+                <button id="chat-send"><ion-icon name="send-outline"></ion-icon></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
